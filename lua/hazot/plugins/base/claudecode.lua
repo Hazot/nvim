@@ -1,7 +1,7 @@
 return {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" }, -- terminal UI (pulled in automatically)
-    config = true, -- use default opts; `claude` is found on $PATH via nvm
+    config = true, -- use default opts; `claude` is found on $PATH (~/.local/bin)
     -- Lazy-load on the commands and keymaps below
     cmd = {
         "ClaudeCode",
