@@ -1,5 +1,5 @@
 return {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     cmd = { "Mason", "MasonInstall", "MasonUninstall", "MasonUpdate" }, -- only load when you use these commands
     init = function()
         -- Expose mason-installed tools (lua-language-server, ...) without loading mason itself
