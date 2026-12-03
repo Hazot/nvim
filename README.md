@@ -15,12 +15,13 @@
 | ---------- | ------------------------------------------------------------------------------- |
 | LSP | `ty`, `ruff`, `lua-language-server`, `clangd`, `rust-analyzer` |
 | Formatters | `ruff`, `mdformat`, `oxfmt`, `stylua`, `shfmt`, `clang-format`, `pyproject-fmt` |
+| Linters | `markdownlint` (`:MasonInstall markdownlint`) |
 
 ### Ubuntu
 
 - `cargo install ripgrep fd-find tree-sitter-cli stylua`
 - `sudo apt install python3-venv clangd clang-format shfmt -y`
-- `uv tool install ruff && uv tool install pyproject-fmt && uv tool install ty && uv tool install mdformat`
+- `uv tool install ruff && uv tool install pyproject-fmt && uv tool install ty && uv tool install mdformat --with mdformat-gfm --with mdformat-frontmatter`
 - `rustup component add rust-analyzer`
 - Via Mason (no linuxbrew needed): `:MasonInstall oxfmt lua-language-server`
   - `oxfmt` formats json/yaml/html/css/js/ts; it's not cargo-installable and has
@@ -38,7 +39,7 @@ After installing everything, to make markdown-preview work, I needed to do
 - `brew install ripgrep fd sioyek`
 - `brew install llvm shfmt stylua lua-language-server oxfmt`
 - `rustup component add rust-analyzer`
-- `uv tool install ruff && uv tool install pyproject-fmt && uv tool install ty && uv tool install mdformat`
+- `uv tool install ruff && uv tool install pyproject-fmt && uv tool install ty && uv tool install mdformat --with mdformat-gfm --with mdformat-frontmatter`
 - clangd ships with `llvm` (above); symlink it if it's not already on `$PATH`
 - `brew install --cask basictex`
 
