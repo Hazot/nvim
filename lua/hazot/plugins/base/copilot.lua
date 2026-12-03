@@ -14,7 +14,19 @@ return {
             end
 
             if bufname ~= nil and bufname ~= "" then
-                return true
+                -- Never send secrets to Copilot
+                local name = vim.fs.basename(bufname):lower()
+                local secret = name:match("^%.env")
+                    or name:match("%.env$")
+                    or name:match("%.pem$")
+                    or name:match("%.key$")
+                    or name:match("^id_[%w_]+$")
+                    or name:match("^secrets?[%._]")
+                    or name:match("credentials")
+                    or name == ".netrc"
+                    or name == ".npmrc"
+                    or name == ".pypirc"
+                return not secret
             end
 
             return vim.bo[bufnr].buflisted
