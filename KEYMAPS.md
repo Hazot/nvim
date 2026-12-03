@@ -60,6 +60,12 @@ Inside a picker: `<C-j>` / `<C-k>` move, `<CR>` opens, `<Esc>` closes, `<A-h>` t
 | `<M-]>` / `<M-[>` | Next / previous Copilot suggestion |
 | `<leader>ce` / `<leader>cd` | Copilot enable / disable (normal mode) |
 
+## Markdown
+
+| Keys | Action |
+| --- | --- |
+| `<leader>tm` | Toggle in-buffer rendering (render-markdown) |
+
 ## LSP (built-in Neovim defaults, plus `gd` / `gD`)
 
 | Keys | Action |
