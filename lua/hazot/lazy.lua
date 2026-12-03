@@ -38,4 +38,11 @@ require("lazy").setup({
 
     -- No plugin here needs luarocks; disable hererocks to avoid the install error.
     rocks = { hererocks = false, enabled = false },
+
+    -- lazy resets the runtimepath and guesses the bundled parser dir as
+    -- <prefix>/lib64/nvim when /usr/lib64 exists (Ubuntu), dropping the apt
+    -- package's /usr/lib/nvim: no markdown/lua/vim parsers. Keep it.
+    performance = {
+        rtp = { paths = vim.fn.isdirectory("/usr/lib/nvim") == 1 and { "/usr/lib/nvim" } or {} },
+    },
 })
