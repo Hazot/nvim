@@ -19,7 +19,15 @@ return {
 
         vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost", "InsertLeave" }, {
             group = vim.api.nvim_create_augroup("hazot-lint", { clear = true }),
-            callback = function() lint.try_lint() end,
+            callback = function()
+                -- Skip linters that aren't installed instead of erroring on every buffer read
+                local names = vim.tbl_filter(function(name)
+                    local cmd = lint.linters[name].cmd
+                    cmd = type(cmd) == "function" and cmd() or cmd
+                    return vim.fn.executable(cmd) == 1
+                end, lint._resolve_linter_by_ft(vim.bo.filetype))
+                lint.try_lint(names)
+            end,
         })
     end,
 }
