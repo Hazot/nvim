@@ -43,6 +43,14 @@ vim.opt.background = "dark"
 vim.opt.cursorline = true
 vim.opt.colorcolumn = { "80", "120" }
 
+-- No column rulers in prose files
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "markdown",
+    callback = function()
+        vim.opt_local.colorcolumn = ""
+    end,
+})
+
 -- Other
 vim.opt.scrolloff = 8
 vim.opt.signcolumn = "yes"
